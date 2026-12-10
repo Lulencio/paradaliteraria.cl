@@ -20,23 +20,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Libre+Caslon+Display&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Libre+Caslon+Display&display=swap" rel="stylesheet"></noscript>
   
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class', // Desactiva dark mode automático por media query
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Libre Caslon Display"', 'serif'],
-            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"DM Sans"', 'sans-serif'],
-          },
-        }
-      }
-    }
-  </script>
-
   <style>
     /* Forzar paleta editorial cálida incluso en navegadores con Modo Oscuro forzado */
     :root {
@@ -359,6 +342,7 @@
       .detail-stats article:not(:first-child) { padding-left:0; }
     }
   </style>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body class="min-h-screen overflow-x-hidden bg-[#f4ecd9] text-[#202820]">
 
