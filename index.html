@@ -33,6 +33,15 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Libre+Caslon+Display&display=swap" rel="stylesheet"></noscript>
   
   <style>
+    /* Ajustes de diseño */
+    :root {
+      /* Portada en computador */
+      --portada-ancho: 1160px;      /* ancho del bloque logo + texto */
+      --portada-separacion: 80px;   /* espacio mínimo entre logo y texto */
+      --portada-alto: 640px;        /* alto mínimo */
+      --portada-lema: 54px;         /* tamaño máximo del lema */
+    }
+
     /* Forzar paleta editorial cálida incluso en navegadores con Modo Oscuro forzado */
     :root {
       color-scheme: light only !important;
@@ -409,6 +418,66 @@
     .points { list-style:none; margin:14px 0 0; padding:0; font-size:14px; line-height:1.45; }
     .points li { display:grid; grid-template-columns:minmax(150px,auto) 1fr; gap:14px; padding:7px 0; border-bottom:1px solid rgba(0,0,0,.2); }
     .points strong { font-weight:700; }
+    /* Portada: logo a un lado, qué hacemos y enlaces al otro */
+    .seal-box { overflow:hidden; border-radius:50%; } /* el anillo gira dentro del círculo y no se sale por el borde */
+    .hero-copy { display:flex; flex-direction:column; align-items:center; max-width:520px; margin-top:28px; padding:0 4px; }
+    .hero-lead { font:clamp(34px,4vw,var(--portada-lema))/1.05 'Libre Caslon Display',serif; letter-spacing:-.015em; max-width:460px; }
+    .hero-sub { margin-top:14px; font-size:15px; line-height:1.5; opacity:.8; }
+    /* Enlaces de la portada: texto subrayado con flecha, como «Participa» del menú */
+    .hero-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:14px 32px; margin-top:28px; }
+    .hero-btn { display:inline-flex; align-items:center; gap:8px; padding-bottom:5px; border-bottom:2px solid #bc5437; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.16em; transition:color .2s, gap .2s; }
+    .hero-btn::after { content:"→"; font-size:14px; letter-spacing:0; }
+    .hero-btn:hover { color:#bc5437; gap:12px; }
+    .hero-btn:focus-visible { outline:2px solid #bc5437; outline-offset:4px; }
+    .hero-left { display:flex; flex-direction:column; align-items:center; text-align:center; }
+    .hero-quote-box { max-width:440px; margin:12px 0 0; padding:0 8px; }
+    .hero-quote-box p { font-size:clamp(17px,1.4vw,19px); line-height:1.5; }
+    .hero-quote-box > span { display:block; margin-top:8px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.16em; color:#bc5437; }
+    .seal-wrap { position:relative; }
+    .replay-icon { position:absolute; right:6px; bottom:10px; z-index:2; width:30px; height:30px; display:grid; place-items:center; border-radius:50%; color:#202820; opacity:.35; transition:opacity .2s, transform .3s; }
+    .replay-icon svg { width:15px; height:15px; }
+    .replay-icon:hover { opacity:.9; transform:rotate(-90deg); }
+    .replay-icon:focus-visible { opacity:1; outline:2px solid #bc5437; outline-offset:2px; }
+    @media (min-width: 768px) {
+      #inicio { min-height:var(--portada-alto); padding-top:112px; padding-bottom:72px; } /* valores en el PANEL DE AJUSTES */
+      #heroFinalSeal { flex-direction:row; justify-content:space-between; gap:var(--portada-separacion); max-width:var(--portada-ancho); padding:0 24px; text-align:left; }
+      #heroFinalSeal .hero-left { flex-shrink:0; }
+      #heroFinalSeal { align-items:center; }
+      .hero-copy { align-items:flex-start; margin-top:0; }
+      .hero-actions { justify-content:flex-start; }
+    }
+
+    /* Puntos de donación: dos grupos y direcciones con enlace al mapa */
+    .points-label { margin-top:20px !important; font-size:11px !important; font-weight:700; text-transform:uppercase; letter-spacing:.18em; }
+    .points { margin-top:6px; }
+    .points li { grid-template-columns:52px 1fr; gap:10px; padding:4px 0; border-bottom:0; }
+    .points a { text-decoration:underline; text-decoration-color:rgba(32,40,32,.35); text-underline-offset:3px; transition:color .2s; }
+    .points a:hover { color:#7a2f1c; text-decoration-color:currentColor; }
+    .points-note { font-size:13px !important; opacity:.75; }
+
+    /* Aliados y financiamiento: un nombre por línea */
+    .ally-list li { padding:3px 0; }
+    .ally-list.funding li + li { margin-top:8px; }
+    .ally-list.funding span { display:block; font-size:12px; opacity:.7; }
+    @media (min-width: 1024px) {
+      .allies { grid-template-columns:1.6fr 1fr 1.2fr; }
+      .allies .ally-list:not(.funding) { columns:2; column-gap:28px; }
+      .allies .ally-list li { break-inside:avoid; }
+    }
+
+    /* Trayectoria en dos columnas en computador */
+    @media (min-width: 1024px) {
+      .tl-list { grid-template-columns:1fr 1fr; gap:12px 16px; padding-left:0; max-width:none; }
+      .tl-list:before { display:none; }
+      .tl-list li { grid-template-columns:1fr; margin-bottom:0; padding-right:44px !important; }
+      .tl-list li .tl-place { grid-column:1; }
+      .tl-list li:before { left:auto !important; right:18px; top:18px !important; }
+      .tl-date { padding-top:0; margin-bottom:4px; }
+    }
+
+    /* Menos espacio vacío entre los pilares y la trayectoria */
+    #pilares { padding-bottom:72px; }
+
     .soon { display:inline-block; margin-top:12px; padding:5px 12px; border:1px solid #202820; border-radius:999px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.14em; }
 
     @media (max-width: 767px) {
@@ -450,6 +519,16 @@
       .detail-stats > div { grid-template-columns:1fr; }
       .detail-stats article { min-height:130px; padding:20px 0; border-right:0; border-bottom:1px solid rgba(255,255,255,.3); }
       .detail-stats article:not(:first-child) { padding-left:0; }
+
+      /* Equipo en celular: foto más chica y nombre al lado, para bajar menos */
+      .team-card:nth-child(n) { display:grid; grid-template-columns:40% 1fr; column-gap:16px; align-items:end; margin:0 0 36px; }
+      .team-card > .photo-frame { grid-row:1; grid-column:1; }
+      .team-card > div:nth-child(2) { grid-row:1; grid-column:2; flex-direction:column; align-items:flex-start; gap:8px; margin-top:0; }
+      .team-card h3 { font-size:26px !important; line-height:1.05; }
+      .team-card .team-bio { grid-column:1 / -1; margin-top:14px; }
+      #pilares { padding-bottom:56px; }
+      .points li { grid-template-columns:44px 1fr; gap:8px; }
+      #inicio { padding-bottom:96px; } /* que «Descubrir» no quede pegado a los enlaces */
     }
   </style>
   <link rel="stylesheet" href="css/estilos.css">
@@ -520,9 +599,16 @@
 
       <!-- FASE 2: SELLO ORBITAL CIRCULAR SVG CON EL LOGO (COMO LA FOTO 2) -->
       <div id="heroFinalSeal" class="hero-final-seal relative hidden w-full max-w-[900px] flex-col items-center text-center opacity-0 scale-95">
-        
+
+        <!-- Columna izquierda: sello giratorio y, debajo, la cita de Gabriela Mistral -->
+        <div class="hero-left">
+        <div class="seal-wrap">
+        <!-- Botón discreto para repetir la intro: solo un ícono junto al sello -->
+        <button id="btnReplayHero" type="button" class="replay-icon" aria-label="Ver animación de nuevo" title="Ver animación de nuevo">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
         <!-- Contenedor del sello giratorio circular SVG -->
-        <div class="relative flex h-80 w-80 md:h-96 md:w-96 items-center justify-center">
+        <div class="seal-box relative flex h-80 w-80 md:h-96 md:w-96 items-center justify-center">
           
           <!-- Anillo SVG orbital con el texto curvado continuo -->
           <svg class="orbit-ring pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 300 300">
@@ -544,21 +630,22 @@
                  alt="Fundación Cultural Parada Literaria" />
           </div>
         </div>
-
-        <!-- Cita de Gabriela Mistral con pincelada orgánica (idéntica a la foto 2) -->
-        <div class="mt-8 max-w-xl text-center px-4">
-          <p class="font-editorial text-xl md:text-2xl italic leading-relaxed text-[#202820]">
-            “Hacer leer como se come todos los días, hasta que la lectura sea como el mirar un ejercicio natural, <span class="highlight-brush font-semibold text-[#202820]">pero gozoso siempre</span>.”
-          </p>
-          <span class="mt-3 block text-xs font-bold uppercase tracking-widest text-[#bc5437]">
-            — Gabriela Mistral
-          </span>
+        </div>
+          <blockquote class="hero-quote-box">
+            <p class="font-editorial italic">“Hacer leer como se come todos los días, hasta que la lectura sea como el mirar un ejercicio natural, <span class="highlight-brush font-semibold">pero gozoso siempre</span>.”</p>
+            <span>— Gabriela Mistral</span>
+          </blockquote>
         </div>
 
-        <button id="btnReplayHero" type="button" class="btn-replay-anim mt-8 flex items-center gap-2 text-[#202820]">
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-          Ver animación de nuevo
-        </button>
+        <!-- Al lado del logo: qué hacemos y enlaces -->
+        <div class="hero-copy">
+          <p class="hero-lead">Lee, intercambia, lleva y comparte.</p>
+          <p class="hero-sub">Bibliotecas libres en los siete CESFAM de Rancagua, desde 2023.</p>
+          <div class="hero-actions">
+            <a href="#pilares" class="hero-btn hero-btn-main">Qué hacemos</a>
+            <a href="#donar" class="hero-btn">Dona libros</a>
+          </div>
+        </div>
       </div>
 
       <a class="scroll-cue" href="#somos" aria-label="Continuar a Quiénes somos">
@@ -751,11 +838,25 @@
         <div class="allies">
           <div>
             <h3>Trabajamos con</h3>
-            <p>Red de CESFAM de la Cormun Rancagua · Bibliotecas Públicas N° 34 y N° 251 de Rancagua · Museo Regional de Rancagua · Universidad de O’Higgins · Servicio Nacional del Patrimonio Cultural · Fundación Cambalache · Fundación Infancia con Sentido · Fundación Ave Fénix · Colegio René Schneider.</p>
+            <ul class="ally-list">
+              <li>Red de CESFAM de la Cormun Rancagua</li>
+              <li>Bibliotecas Públicas N° 34 y N° 251 de Rancagua</li>
+              <li>Museo Regional de Rancagua</li>
+              <li>Universidad de O’Higgins</li>
+              <li>Servicio Nacional del Patrimonio Cultural</li>
+              <li>Fundación Cambalache</li>
+              <li>Fundación Infancia con Sentido</li>
+              <li>Fundación Ave Fénix</li>
+              <li>Colegio René Schneider</li>
+            </ul>
           </div>
           <div>
             <h3>Financiamiento</h3>
-            <p>Fondo del Libro y la Lectura 2023 y Fondo Nacional del Libro y la Lectura 2025 (Ministerio de las Culturas, las Artes y el Patrimonio), y Servicio Nacional del Patrimonio Cultural.</p>
+            <ul class="ally-list funding">
+              <li>Fondo del Libro y la Lectura 2023<span>Ministerio de las Culturas, las Artes y el Patrimonio</span></li>
+              <li>Fondo Nacional del Libro y la Lectura 2025<span>Ministerio de las Culturas, las Artes y el Patrimonio</span></li>
+              <li>Servicio Nacional del Patrimonio Cultural</li>
+            </ul>
           </div>
           <div>
             <h3>Prensa</h3>
@@ -787,20 +888,25 @@
           </div>
         </div>
         <div class="participa-grid">
-          <div>
+          <div id="donar">
             <h3>Dona libros</h3>
-            <p>Recibimos libros en buen estado, sobre todo para niñas, niños y jóvenes. Déjalos en cualquiera de estos puntos:</p>
+            <p>Déjalos en cualquiera de estos puntos. Nos sirven sobre todo los libros para niñas, niños y jóvenes.</p>
+            <p class="points-label">Bibliotecas públicas</p>
             <ul class="points">
-              <li><strong>Biblioteca Pública N° 34</strong><span>Avenida Cachapoal 090, Rancagua</span></li>
-              <li><strong>Biblioteca Pública N° 251</strong><span>Av. La Compañía 159, Rancagua</span></li>
-              <li><strong>CESFAM N° 1</strong><span>Av. Gral. Baquedano 626</span></li>
-              <li><strong>CESFAM N° 2</strong><span>San Pedro 1696 (Av. Las Torres con José Faure)</span></li>
-              <li><strong>CESFAM N° 3</strong><span>Av. Bombero Villalobos 010</span></li>
-              <li><strong>CESFAM N° 4</strong><span>Av. República de Chile 397</span></li>
-              <li><strong>CESFAM N° 5</strong><span>Los Talaveras 0444</span></li>
-              <li><strong>CESFAM N° 6</strong><span>Constanza 1790</span></li>
-              <li><strong>CESFAM N° 8</strong><span>Av. Nelson Pereira 2411</span></li>
+              <li><strong>N° 34</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Cachapoal+090,+Rancagua" target="_blank" rel="noopener">Avenida Cachapoal 090</a></li>
+              <li><strong>N° 251</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+La+Compa%C3%B1%C3%ADa+159,+Rancagua" target="_blank" rel="noopener">Av. La Compañía 159</a></li>
             </ul>
+            <p class="points-label">CESFAM</p>
+            <ul class="points">
+              <li><strong>N° 1</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+General+Baquedano+626,+Rancagua" target="_blank" rel="noopener">Av. Gral. Baquedano 626</a></li>
+              <li><strong>N° 2</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=San+Pedro+1696,+Rancagua" target="_blank" rel="noopener">San Pedro 1696 (Av. Las Torres con José Faure)</a></li>
+              <li><strong>N° 3</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Bombero+Villalobos+010,+Rancagua" target="_blank" rel="noopener">Av. Bombero Villalobos 010</a></li>
+              <li><strong>N° 4</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Rep%C3%BAblica+de+Chile+397,+Rancagua" target="_blank" rel="noopener">Av. República de Chile 397</a></li>
+              <li><strong>N° 5</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Los+Talaveras+0444,+Rancagua" target="_blank" rel="noopener">Los Talaveras 0444</a></li>
+              <li><strong>N° 6</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Constanza+1790,+Rancagua" target="_blank" rel="noopener">Constanza 1790</a></li>
+              <li><strong>N° 8</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Nelson+Pereira+2411,+Rancagua" target="_blank" rel="noopener">Av. Nelson Pereira 2411</a></li>
+            </ul>
+            <p class="points-note">Todas las direcciones están en Rancagua. Toca una para verla en el mapa.</p>
           </div>
           <div>
             <h3>Sé voluntaria o voluntario</h3>
