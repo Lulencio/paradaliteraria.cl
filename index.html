@@ -326,7 +326,48 @@
     .detail-stats span { margin-top:18px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.15em; }
     .detail-stats > p:last-child { margin-top:25px; font-size:10px; text-transform:uppercase; letter-spacing:.12em; opacity:.65; }
 
+    /* Textos nuevos: quiénes somos, trayectoria, aliados y participa */
+    .about-lead { font:clamp(24px,2.6vw,34px)/1.2 'Libre Caslon Display',serif; }
+    .about-text p + p { margin-top:18px; }
+    .mission { margin-top:48px; padding-left:24px; border-left:3px solid #bc5437; }
+    .mission p:first-child { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.2em; }
+    .mission blockquote { margin:14px 0 0; font:italic 600 clamp(22px,2.3vw,30px)/1.3 'Cormorant Garamond',serif; }
+    .mission .motto { margin-top:18px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.16em; color:#bc5437; }
+    .detail-lead { max-width:520px; margin-bottom:34px; font-size:16px; line-height:1.7; }
+    .timeline-section { background:#efe4cc; }
+    .tl-year { display:grid; grid-template-columns:160px 1fr; gap:30px; padding:34px 0; border-top:1px solid rgba(32,40,32,.35); }
+    .tl-year > h3 { font:clamp(44px,5vw,72px)/.9 'Libre Caslon Display',serif; letter-spacing:-.03em; }
+    .tl-year ul { list-style:none; margin:0; padding:0; }
+    .tl-year li { display:grid; grid-template-columns:130px 1fr auto; gap:18px; align-items:baseline; padding:12px 0; border-bottom:1px solid rgba(32,40,32,.12); font-size:15px; line-height:1.5; }
+    .tl-year li:last-child { border-bottom:0; }
+    .tl-date { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; opacity:.7; }
+    .tl-place { display:block; font-size:13px; opacity:.65; }
+    .tag { justify-self:end; padding:4px 10px; border-radius:999px; font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; white-space:nowrap; }
+    .tag-acceso { background:#e6b928; color:#202820; }
+    .tag-mediacion { background:#bc5437; color:#fff8e9; }
+    .tag-formacion { background:#24382f; color:#fff8e9; }
+    .tag-hito { border:1px solid #202820; }
+    .tl-note { margin-top:30px; max-width:760px; font-size:14px; line-height:1.7; }
+    .team-bio { margin-top:14px; font-size:14px; line-height:1.65; }
+    .allies { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:90px; padding-top:34px; border-top:1px solid rgba(32,40,32,.35); }
+    .allies h3 { margin-bottom:14px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.2em; }
+    .allies p, .allies li { font-size:14px; line-height:1.7; }
+    .allies ul { list-style:none; margin:0; padding:0; }
+    .participa-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:50px 60px; margin-top:70px; padding-top:40px; border-top:1px solid rgba(0,0,0,.45); }
+    .participa-grid h3 { font:clamp(28px,3vw,40px)/1 'Libre Caslon Display',serif; }
+    .participa-grid p { margin-top:14px; font-size:15px; line-height:1.65; }
+    .points { list-style:none; margin:16px 0 0; padding:0; font-size:14px; line-height:1.5; }
+    .points li { display:grid; grid-template-columns:minmax(150px,auto) 1fr; gap:14px; padding:8px 0; border-bottom:1px solid rgba(0,0,0,.2); }
+    .points strong { font-weight:700; }
+    .soon { display:inline-block; margin-top:14px; padding:5px 12px; border:1px solid #202820; border-radius:999px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.14em; }
+
     @media (max-width: 767px) {
+      .tl-year { grid-template-columns:1fr; gap:14px; }
+      .tl-year li { grid-template-columns:1fr auto; row-gap:4px; }
+      .tl-date { grid-column:1/-1; }
+      .allies { grid-template-columns:1fr; gap:30px; margin-top:40px; }
+      .participa-grid { grid-template-columns:1fr; }
+      .points li { grid-template-columns:1fr; gap:2px; }
       .side-note { display:none; }
       .hero { min-height:760px; }
       .hero:before { top:27%; width:70%; left:15%; }
@@ -371,6 +412,7 @@
       <nav class="hidden items-center gap-8 text-xs font-bold uppercase tracking-[.14em] md:flex" aria-label="Navegación principal">
         <a href="#somos">Quiénes somos</a>
         <a href="#pilares">Qué hacemos</a>
+        <a href="#trayectoria">Trayectoria</a>
         <a href="#equipo">Equipo</a>
         <a href="#contacto" class="nav-contact">Participa</a>
       </nav>
@@ -382,6 +424,7 @@
     <nav class="mobile-nav hidden" id="mobileMenu">
       <a href="#somos" class="mobile-link">Quiénes somos</a>
       <a href="#pilares" class="mobile-link">Qué hacemos</a>
+      <a href="#trayectoria" class="mobile-link">Trayectoria</a>
       <a href="#equipo" class="mobile-link">Equipo</a>
       <a href="#contacto" class="mobile-link">Participa</a>
     </nav>
@@ -475,8 +518,16 @@
         <div class="md:col-span-8 md:col-start-5">
           <h2 class="statement">Los libros no cambian el mundo solos. <em>Las personas que se encuentran en ellos, sí.</em></h2>
           <div class="mt-14 grid gap-8 border-t border-black/30 pt-8 text-lg leading-relaxed md:grid-cols-2">
-            <p>Nacimos en Rancagua en 2023 para poner libros justo donde la gente vive, espera y se encuentra.</p>
-            <p>Creemos en la cultura comunitaria como una herramienta concreta de afecto, memoria y salud emocional.</p>
+            <p class="about-lead">Libros donde la gente espera, vive y se encuentra.</p>
+            <div class="about-text">
+              <p>Parada Literaria comenzó en 2023 con una idea simple: poner libros en las salas de espera de los siete CESFAM de Rancagua, para que cualquiera pudiera leer, intercambiar, llevarse un libro y dejar otro. Desde entonces, esos módulos de madera no han dejado de funcionar. Los llenamos con libros que dona la comunidad, y nuestro equipo y personas voluntarias los limpian, etiquetan y reparan antes de que vuelvan a circular.</p>
+              <p>A partir de esas bibliotecas surgieron cuentacuentos, talleres, coloquios y un foro sobre literatura infantil y juvenil. El 30 de julio de 2025 nos constituimos como Fundación Cultural Parada Literaria.</p>
+            </div>
+          </div>
+          <div class="mission">
+            <p>Nuestra misión</p>
+            <blockquote>Fomentar y democratizar el acceso a la lectura, derribando barreras sociales y económicas. A través de experiencias de mediación situadas en los territorios, promovemos el disfrute y la creación colectiva, capacitando a líderes y educadores como puentes fundamentales entre las obras y sus comunidades.</blockquote>
+            <p class="motto">Lee, intercambia, lleva y comparte.</p>
           </div>
         </div>
       </div>
@@ -538,7 +589,7 @@
               <div>
                 <p class="mb-3 text-xs font-bold uppercase tracking-[.2em]">Historias que nos reúnen.</p>
                 <h3>mediación</h3>
-                <p class="pillar-details">Cuentacuentos, mandiles narrativos hechos a mano e Hilando Memorias: textil y relato comunitario.</p>
+                <p class="pillar-details">Cuentacuentos, mandiles hechos a mano y el taller Hilando historias con Gabriela Mistral.</p>
               </div>
             </div>
           </button>
@@ -560,7 +611,7 @@
               <div>
                 <p class="mb-3 text-xs font-bold uppercase tracking-[.2em]">Conocimiento que circula.</p>
                 <h3>formación</h3>
-                <p class="pillar-details">Foro LIJ de O’Higgins, coloquios, charlas y formación para educadoras rurales y equipos de salud.</p>
+                <p class="pillar-details">Foro LIJ, coloquios, charlas y clases para docentes, bibliotecas y familias.</p>
               </div>
             </div>
           </button>
@@ -568,11 +619,56 @@
       </div>
     </section>
 
-    <!-- 03 / EL EQUIPO -->
+    <!-- 03 / TRAYECTORIA (LO QUE HEMOS HECHO) -->
+    <section id="trayectoria" class="timeline-section px-5 py-24 md:px-10 md:py-36">
+      <div class="mx-auto max-w-[1280px]">
+        <div class="mb-14 grid gap-6 md:grid-cols-2">
+          <p class="section-label">03 / Trayectoria</p>
+          <h2 class="font-display text-5xl md:text-7xl">Lo que hemos hecho</h2>
+        </div>
+        <div class="tl-year">
+          <h3>2025</h3>
+          <ul>
+            <li><span class="tl-date">12 de abril</span><span>Stand de donación y maratón de cuentacuentos<span class="tl-place">Fundación Infancia con Sentido, Machalí</span></span><span class="tag tag-mediacion">Mediación</span></li>
+            <li><span class="tl-date">15 de julio</span><span>Conversatorio de poesía e infancias, con Lily Vergara<span class="tl-place">Biblioteca 34</span></span><span class="tag tag-formacion">Formación</span></li>
+            <li><span class="tl-date">30 de julio</span><span>Firma del acta de constitución de la Fundación Cultural Parada Literaria<span class="tl-place">Rancagua</span></span><span class="tag tag-hito">Hito</span></li>
+            <li><span class="tl-date">Segundo semestre</span><span>Foro LIJ: 8 charlas sobre literatura infantil y juvenil (Fondo Nacional del Libro y la Lectura 2025)<span class="tl-place">Biblioteca 34</span></span><span class="tag tag-formacion">Formación</span></li>
+            <li><span class="tl-date">21 de agosto</span><span>Clase de mediación lectora para madres y padres<span class="tl-place">Colegio René Schneider, con Biblioteca 251</span></span><span class="tag tag-formacion">Formación</span></li>
+            <li><span class="tl-date">23 de agosto</span><span>Día del Patrimonio de Niños y Niñas: «Diccionario ilustrado: palabras heredadas de nuestros pueblos originarios» y maratón de cuentacuentos<span class="tl-place">Biblioteca 34</span></span><span class="tag tag-mediacion">Mediación</span></li>
+            <li><span class="tl-date">Octubre a noviembre</span><span>Hilando historias con Gabriela Mistral: taller y tapiz colectivo (Servicio Nacional del Patrimonio Cultural)<span class="tl-place">Museo Regional de Rancagua</span></span><span class="tag tag-mediacion">Mediación</span></li>
+            <li><span class="tl-date">18 de diciembre</span><span>Cuentacuentos en la inauguración de la Guaguateca<span class="tl-place">Biblioteca 34</span></span><span class="tag tag-mediacion">Mediación</span></li>
+            <li><span class="tl-date">18 de diciembre</span><span>60 libros nuevos para niñas y niños en la Navidad del CESFAM 6<span class="tl-place">CESFAM 6</span></span><span class="tag tag-acceso">Acceso</span></li>
+          </ul>
+        </div>
+        <div class="tl-year">
+          <h3>2024</h3>
+          <ul>
+            <li><span class="tl-date">26 de abril</span><span>Feria del libro de la Universidad de O’Higgins<span class="tl-place">UOH, Rancagua</span></span><span class="tag tag-acceso">Acceso</span></li>
+            <li><span class="tl-date">25 de mayo</span><span>Día de los Patrimonios: cuentos y canciones de tradición oral<span class="tl-place">Biblioteca 34</span></span><span class="tag tag-mediacion">Mediación</span></li>
+            <li><span class="tl-date">Agosto a octubre</span><span>Ciclo de Coloquios de Fomento Lector, en 3 encuentros<span class="tl-place">Biblioteca 34</span></span><span class="tag tag-formacion">Formación</span></li>
+            <li><span class="tl-date">Octubre</span><span>Charla «Fomento y mediación lectora como herramienta para la inclusión», a cargo de Lily Vergara<span class="tl-place">Pedagogía en Educación Especial, UC</span></span><span class="tag tag-formacion">Formación</span></li>
+            <li><span class="tl-date">Noviembre</span><span>Conversatorio Innovación y Fomento Lector, con Isabel Contreras<span class="tl-place">Biblioteca de Chimbarongo</span></span><span class="tag tag-formacion">Formación</span></li>
+            <li><span class="tl-date">Noviembre</span><span>36 mandiles cuentacuentos y capacitación en narración oral (Servicio Nacional del Patrimonio Cultural)<span class="tl-place">Biblioteca de San Fernando</span></span><span class="tag tag-mediacion">Mediación</span></li>
+            <li><span class="tl-date">16 de noviembre</span><span>Navegando entre preguntas, con la ilustradora Paloma Valdivia<span class="tl-place">Museo Regional de Rancagua</span></span><span class="tag tag-mediacion">Mediación</span></li>
+            <li><span class="tl-date">4 de diciembre</span><span>Feria del libro de la Universidad de O’Higgins<span class="tl-place">UOH, Rancagua</span></span><span class="tag tag-acceso">Acceso</span></li>
+          </ul>
+        </div>
+        <div class="tl-year">
+          <h3>2023</h3>
+          <ul>
+            <li><span class="tl-date">Agosto</span><span>Parada Literaria, lectura al paso: bibliotecas comunitarias en los 7 CESFAM (Fondo del Libro 2023)<span class="tl-place">CESFAM de Rancagua</span></span><span class="tag tag-acceso">Acceso</span></li>
+            <li><span class="tl-date">Desde 2023</span><span>Campaña permanente de donación de libros<span class="tl-place">Bibliotecas 34 y 251, CESFAM</span></span><span class="tag tag-acceso">Acceso</span></li>
+          </ul>
+        </div>
+        <p class="tl-note">Los proyectos con fondos públicos se financiaron con el Fondo del Libro y la Lectura 2023 y el Fondo Nacional del Libro y la Lectura 2025, del Ministerio de las Culturas, las Artes y el Patrimonio, y con el Servicio Nacional del Patrimonio Cultural.</p>
+      </div>
+    </section>
+
+    <!-- 04 / EL EQUIPO -->
     <section id="equipo" class="px-5 py-24 md:px-10 md:py-36">
       <div class="mx-auto max-w-[1280px]">
         <div class="mb-14 grid gap-6 md:grid-cols-2">
-          <p class="section-label">03 / El equipo</p>
+          <p class="section-label">04 / El equipo</p>
           <h2 class="font-display text-5xl md:text-7xl">Quienes sostienen esta historia</h2>
         </div>
         <div class="team-grid">
@@ -583,6 +679,7 @@
               <h3 class="font-display text-4xl">Isabel Contreras Barrios</h3>
               <p class="text-xs font-bold uppercase tracking-[.15em]">Dirección y mediación</p>
             </div>
+            <p class="team-bio">Licenciada en Artes y musicóloga. Vivió nueve años en Alemania y coordina la fundación con una mirada comunitaria de la gestión cultural.</p>
           </article>
           <!-- Lily -->
           <article class="team-card">
@@ -591,6 +688,7 @@
               <h3 class="font-display text-4xl">Lily Vergara Osorio</h3>
               <p class="text-xs font-bold uppercase tracking-[.15em]">Gestión comunitaria</p>
             </div>
+            <p class="team-bio">Licenciada en Literatura, bibliotecóloga y máster en Fomento de la Lectura Infantil y Juvenil. Coordina los programas de formación, el Foro LIJ y las donaciones.</p>
           </article>
           <!-- Belén -->
           <article class="team-card">
@@ -599,16 +697,35 @@
               <h3 class="font-display text-4xl">Belén Larenas Soto</h3>
               <p class="text-xs font-bold uppercase tracking-[.15em]">Educación y territorio</p>
             </div>
+            <p class="team-bio">Licenciada en Artes con mención en Diseño Teatral y asistente Montessori. Diseñó los módulos de madera y confecciona los mandiles cuentacuentos.</p>
           </article>
         </div>
         <p class="photo-credit mt-7">Retratos del equipo de Fundación Cultural Parada Literaria</p>
+        <div class="allies">
+          <div>
+            <h3>Trabajamos con</h3>
+            <p>Red de CESFAM de la Cormun Rancagua · Bibliotecas Públicas N° 34 y N° 251 de Rancagua · Museo Regional de Rancagua · Universidad de O’Higgins · Servicio Nacional del Patrimonio Cultural · Fundación Cambalache · Fundación Infancia con Sentido · Fundación Ave Fénix · Colegio René Schneider.</p>
+          </div>
+          <div>
+            <h3>Financiamiento</h3>
+            <p>Fondo del Libro y la Lectura 2023 y Fondo Nacional del Libro y la Lectura 2025 (Ministerio de las Culturas, las Artes y el Patrimonio), y Servicio Nacional del Patrimonio Cultural.</p>
+          </div>
+          <div>
+            <h3>Prensa</h3>
+            <ul>
+              <li>Revista <em>Sol de Septiembre</em>.</li>
+              <li>Dossier <em>La OtraLij</em>.</li>
+              <li><em>La Dama Juana</em>: «Recomendados 8M: proyectos culturales liderados por mujeres en la Región de O’Higgins» (marzo de 2024).</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 04 / PARTICIPA (DONACIÓN Y CONTACTO) -->
+    <!-- 05 / PARTICIPA (DONACIÓN Y CONTACTO) -->
     <section id="contacto" class="contact-section bg-[#e6b928] px-5 py-24 md:px-10 md:py-32">
       <div class="mx-auto max-w-[1280px]">
-        <p class="section-label">04 / Participa</p>
+        <p class="section-label">05 / Participa</p>
         <div class="mt-8 grid gap-14 md:grid-cols-2">
           <div>
             <h2 class="font-display text-6xl leading-[.9] md:text-8xl">Haz circular<br />una historia.</h2>
@@ -619,6 +736,33 @@
               <span>Instagram</span><small>@parada.literaria.rancagua</small>
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
             </a>
+          </div>
+        </div>
+        <div class="participa-grid">
+          <div>
+            <h3>Dona libros</h3>
+            <p>Recibimos libros en buen estado, sobre todo para niñas, niños y jóvenes. Déjalos en cualquiera de estos puntos:</p>
+            <ul class="points">
+              <li><strong>Biblioteca Pública N° 34</strong><span>Avenida Cachapoal 090, Rancagua</span></li>
+              <li><strong>Biblioteca Pública N° 251</strong><span>Av. La Compañía 159, Rancagua</span></li>
+              <li><strong>CESFAM N° 1</strong><span>Av. Gral. Baquedano 626</span></li>
+              <li><strong>CESFAM N° 2</strong><span>San Pedro 1696 (Av. Las Torres con José Faure)</span></li>
+              <li><strong>CESFAM N° 3</strong><span>Av. Bombero Villalobos 010</span></li>
+              <li><strong>CESFAM N° 4</strong><span>Av. República de Chile 397</span></li>
+              <li><strong>CESFAM N° 5</strong><span>Los Talaveras 0444</span></li>
+              <li><strong>CESFAM N° 6</strong><span>Constanza 1790</span></li>
+              <li><strong>CESFAM N° 8</strong><span>Av. Nelson Pereira 2411</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Sé voluntaria o voluntario</h3>
+            <p>Necesitamos manos para etiquetar libros, ordenar los módulos y repartir colecciones a los CESFAM. Mientras preparamos el formulario de inscripción, escríbenos por Instagram.</p>
+            <span class="soon">Formulario próximamente</span>
+            <h3 style="margin-top:50px">Instituciones y empresas</h3>
+            <p>Si tu institución o empresa quiere donar libros, abrir un punto de donación o hacer una actividad con nosotras, escríbenos por Instagram.</p>
+            <h3 style="margin-top:50px">Apoyo económico</h3>
+            <p>Estamos preparando la forma de recibir aportes.</p>
+            <span class="soon">Próximamente</span>
           </div>
         </div>
       </div>
@@ -665,9 +809,11 @@
         </div>
         <div class="detail-programs">
           <p class="section-label">Lo que hacemos</p>
-          <article><span>01</span><div><h3>Bibliotecas en CESFAM</h3><p>Módulos de libre acceso en siete centros de salud de la región.</p></div></article>
-          <article><span>02</span><div><h3>Libros de regalo</h3><p>Ejemplares que encuentran nuevos hogares y acompañan nuevas historias.</p></div></article>
-          <article><span>03</span><div><h3>Puntos de donación</h3><p>Una red ciudadana para recibir, cuidar y volver a poner libros en circulación.</p></div></article>
+          <p class="detail-lead">En las salas de espera de los CESFAM N° 1, 2, 3, 4, 5, 6 y 8 de Rancagua hay un módulo de madera con libros para leer ahí mismo o llevarse a la casa. Funcionan desde 2023. El Fondo del Libro los financió hasta 2024, y desde entonces se mantienen gracias al trabajo voluntario del equipo, a las Bibliotecas Públicas N° 34 y N° 251 de Rancagua y a personas que ayudan a etiquetar, ordenar y repartir libros.</p>
+          <p class="detail-lead">Los libros llegan por una campaña de donación permanente. Las bibliotecas 34 y 251 reciben las donaciones, y la 251 nos presta un espacio para limpiarlas, seleccionarlas, etiquetarlas y repararlas.</p>
+          <article><span>01</span><div><h3>Bibliotecas en 7 CESFAM</h3><p>Módulos de libre acceso desde 2023.</p></div></article>
+          <article><span>02</span><div><h3>Libros de regalo</h3><p>Como los 60 libros nuevos que entregamos a niñas y niños en la Navidad del CESFAM 6, en 2025.</p></div></article>
+          <article><span>03</span><div><h3>Puntos de donación</h3><p>Los 7 CESFAM y las Bibliotecas 34 y 251. Las direcciones están en <a href="#contacto" onclick="closeDetail()" style="text-decoration:underline">Participa</a>.</p></div></article>
         </div>
       </section>
       <section class="detail-stats">
@@ -705,9 +851,11 @@
         </div>
         <div class="detail-programs">
           <p class="section-label">Lo que hacemos</p>
-          <article><span>01</span><div><h3>Cuentacuentos</h3><p>Relatos compartidos para escuchar, imaginar y conversar en comunidad.</p></div></article>
-          <article><span>02</span><div><h3>Mandiles narrativos</h3><p>Piezas hechas a mano que convierten cada historia en una experiencia visual y táctil.</p></div></article>
-          <article><span>03</span><div><h3>Hilando Memorias</h3><p>Proyecto textil comunitario donde las manos también escriben patrimonio.</p></div></article>
+          <p class="detail-lead">Llevamos la lectura a la conversación con cuentacuentos, materiales hechos a mano y talleres donde la gente crea a partir de los libros.</p>
+          <article><span>01</span><div><h3>Cuentacuentos</h3><p>En los CESFAM, en bibliotecas, en el Día del Patrimonio y en la inauguración de la Guaguateca de la Biblioteca 34.</p></div></article>
+          <article><span>02</span><div><h3>Mandiles cuentacuentos</h3><p>Belén Larenas confeccionó 36 mandiles para contar <em>Caperucita y el lobo</em>, <em>Los tres chanchitos</em> y <em>Lobo está</em>. Se entregaron a las bibliotecas públicas de la Región de O’Higgins en 2024.</p></div></article>
+          <article><span>03</span><div><h3>Hilando historias con Gabriela Mistral</h3><p>Taller de lectura y bordado (2025). Diecinueve mujeres de la región crearon un tapiz colectivo por los 80 años del Nobel, que se expuso en el Museo Regional de Rancagua.</p></div></article>
+          <article><span>04</span><div><h3>Navegando entre preguntas</h3><p>Taller con niñas y niños a partir de <em>El libro de las preguntas</em> de Neruda, ilustrado por Paloma Valdivia (Museo Regional, 2024).</p></div></article>
         </div>
       </section>
     </div>
@@ -736,9 +884,10 @@
         </div>
         <div class="detail-programs">
           <p class="section-label">Lo que hacemos</p>
-          <article><span>01</span><div><h3>Foro LIJ de O’Higgins</h3><p>Un espacio regional para pensar la literatura infantil y juvenil.</p></div></article>
-          <article><span>02</span><div><h3>Coloquios y charlas</h3><p>Encuentros con autoras, especialistas y voces vinculadas a la lectura.</p></div></article>
-          <article><span>03</span><div><h3>Capacitaciones</h3><p>Formación práctica para educadoras rurales y equipos de salud.</p></div></article>
+          <p class="detail-lead">Compartimos herramientas con quienes acompañan a otras personas a leer: docentes, bibliotecarias, educadoras, madres y padres.</p>
+          <article><span>01</span><div><h3>Foro LIJ</h3><p>Ocho charlas sobre literatura infantil y juvenil en la Biblioteca 34, durante el segundo semestre de 2025, con el apoyo del Fondo Nacional del Libro y la Lectura. Expusieron Constanza Ried, Carola Vesely, Isabel Ibaceta, Verónica Vives, Andrea Bravo, Claudia Andrade Ecchio, Hugo Hinojosa y Lily Vergara.</p></div></article>
+          <article><span>02</span><div><h3>Ciclo de Coloquios de Fomento Lector</h3><p>En 2024, con la Biblioteca 34, para trabajadoras de bibliotecas escolares (Red CRA), educadoras de jardines infantiles de la Cormun y público general.</p></div></article>
+          <article><span>03</span><div><h3>Charlas y clases</h3><p>En la Pontificia Universidad Católica, en la Biblioteca de Chimbarongo, en el Colegio René Schneider (para madres y padres) y en la capacitación regional de narración oral del Servicio Nacional del Patrimonio Cultural.</p></div></article>
         </div>
       </section>
     </div>
