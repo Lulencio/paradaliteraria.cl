@@ -327,47 +327,100 @@
     .detail-stats > p:last-child { margin-top:25px; font-size:10px; text-transform:uppercase; letter-spacing:.12em; opacity:.65; }
 
     /* Textos nuevos: quiénes somos, trayectoria, aliados y participa */
-    .about-lead { font:clamp(24px,2.6vw,34px)/1.2 'Libre Caslon Display',serif; }
-    .about-text p + p { margin-top:18px; }
-    .mission { margin-top:48px; padding-left:24px; border-left:3px solid #bc5437; }
+    #somos { padding-top:88px; padding-bottom:88px; }
+    .somos-statement { max-width:1050px; margin-top:22px; font-size:clamp(38px,4.6vw,64px); }
+    .somos-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:56px; margin-top:44px; padding-top:32px; border-top:1px solid rgba(32,40,32,.3); }
+    .about-text p { font-size:16.5px; line-height:1.7; }
+    .about-text p + p { margin-top:16px; }
+    .mission { padding-left:24px; border-left:3px solid #bc5437; }
     .mission p:first-child { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.2em; }
-    .mission blockquote { margin:14px 0 0; font:italic 600 clamp(22px,2.3vw,30px)/1.3 'Cormorant Garamond',serif; }
-    .mission .motto { margin-top:18px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.16em; color:#bc5437; }
-    .detail-lead { max-width:520px; margin-bottom:34px; font-size:16px; line-height:1.7; }
+    .mission blockquote { margin:12px 0 0; font:italic 500 clamp(20px,1.9vw,25px)/1.35 'Cormorant Garamond',serif; }
+    .mission .motto { margin-top:16px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.16em; color:#bc5437; }
+
+    /* Flecha de las tarjetas: en la esquina y en diagonal */
+    .pillar-card .round-arrow { position:absolute; top:-10px; right:-8px; width:44px; height:44px; }
+    .pillar-card .round-arrow svg { transform:rotate(-45deg); transition:transform .3s; }
+    .pillar-card:hover .round-arrow svg { transform:rotate(0deg); }
+    .pillar-content > .flex { position:relative; }
+
+    /* Vistas de cada pilar: titulares más contenidos */
+    .detail-hero { min-height:0 !important; padding:96px 40px 48px !important; }
+    .detail-title-row { margin-top:28px !important; padding-bottom:20px !important; }
+    .detail-title-row h2 { font-size:clamp(56px,8vw,112px) !important; line-height:.85 !important; }
+    .detail-intro { padding-top:22px !important; }
+    .detail-intro > p:last-child { font-size:clamp(20px,2.1vw,28px) !important; line-height:1.25 !important; max-width:760px !important; }
+    .detail-body { padding:64px 40px !important; gap:6vw !important; }
+    .detail-programs h3 { font-size:clamp(24px,2.4vw,34px) !important; }
+    .detail-lead { max-width:520px; margin-bottom:28px; font-size:16px; line-height:1.7; }
+    .poster-strip { max-width:1280px; margin:0 auto; padding:0 40px 80px; }
+    .poster-strip .section-label { margin-bottom:8px; }
+    .poster-strip > p { max-width:640px; margin-bottom:22px; font-size:14px; line-height:1.6; opacity:.8; }
+    .poster-row { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(190px,1fr); gap:14px; overflow-x:auto; padding-bottom:10px; scroll-snap-type:x mandatory; }
+    .poster-row figure { margin:0; scroll-snap-align:start; }
+    .poster-row img { width:100%; aspect-ratio:1; object-fit:cover; display:block; box-shadow:0 6px 18px rgba(32,40,32,.12); }
+    .poster-row figcaption { margin-top:8px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; opacity:.7; }
+
+    /* Trayectoria: un año a la vez, con línea y puntos de color */
     .timeline-section { background:#efe4cc; }
-    .tl-year { display:grid; grid-template-columns:160px 1fr; gap:30px; padding:34px 0; border-top:1px solid rgba(32,40,32,.35); }
-    .tl-year > h3 { font:clamp(44px,5vw,72px)/.9 'Libre Caslon Display',serif; letter-spacing:-.03em; }
-    .tl-year ul { list-style:none; margin:0; padding:0; }
-    .tl-year li { display:grid; grid-template-columns:130px 1fr auto; gap:18px; align-items:baseline; padding:12px 0; border-bottom:1px solid rgba(32,40,32,.12); font-size:15px; line-height:1.5; }
-    .tl-year li:last-child { border-bottom:0; }
-    .tl-date { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; opacity:.7; }
-    .tl-place { display:block; font-size:13px; opacity:.65; }
-    .tag { justify-self:end; padding:4px 10px; border-radius:999px; font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; white-space:nowrap; }
-    .tag-acceso { background:#e6b928; color:#202820; }
-    .tag-mediacion { background:#bc5437; color:#fff8e9; }
-    .tag-formacion { background:#24382f; color:#fff8e9; }
-    .tag-hito { border:1px solid #202820; }
-    .tl-note { margin-top:30px; max-width:760px; font-size:14px; line-height:1.7; }
-    .team-bio { margin-top:14px; font-size:14px; line-height:1.65; }
-    .allies { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:90px; padding-top:34px; border-top:1px solid rgba(32,40,32,.35); }
-    .allies h3 { margin-bottom:14px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.2em; }
-    .allies p, .allies li { font-size:14px; line-height:1.7; }
+    #trayectoria { padding-top:88px; padding-bottom:88px; }
+    .tl-head { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:24px; margin-bottom:40px; }
+    .tl-head h2 { margin-top:16px; }
+    .tl-tabs { display:flex; gap:8px; }
+    .tl-tabs button { padding:10px 20px; border:1px solid #202820; border-radius:999px; background:transparent; font:28px/1 'Libre Caslon Display',serif; cursor:pointer; transition:background .2s,color .2s; }
+    .tl-tabs button[aria-selected="true"] { background:#202820; color:#f4ecd9; }
+    .tl-legend { display:flex; flex-wrap:wrap; gap:18px; margin-bottom:26px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.14em; }
+    .tl-legend span { display:inline-flex; align-items:center; gap:7px; }
+    .tl-legend i, .tl-list li:before { display:inline-block; width:12px; height:12px; border-radius:50%; border:2px solid #efe4cc; box-shadow:0 0 0 1px #202820; }
+    .tl-list { position:relative; list-style:none; margin:0; padding:0 0 0 34px; display:grid; grid-template-columns:1fr; max-width:980px; }
+    .tl-list:before { content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:rgba(32,40,32,.35); }
+    .tl-list li { position:relative; display:grid; grid-template-columns:170px 1fr; column-gap:24px; padding:0 0 24px; }
+    .tl-list li .tl-place { grid-column:2; }
+    .tl-list li:before { content:""; position:absolute; left:-34px; top:4px; }
+    .tl-list li strong { display:block; font:clamp(19px,1.6vw,23px)/1.2 'Libre Caslon Display',serif; font-weight:400; }
+    .tl-date { display:block; padding-top:5px; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; }
+    .tl-place { display:block; margin-top:4px; font-size:13px; opacity:.65; }
+    .tl-legend i.k-acceso, .tl-list li.k-acceso:before { background:#e6b928; }
+    .tl-legend i.k-mediacion, .tl-list li.k-mediacion:before { background:#bc5437; }
+    .tl-legend i.k-formacion, .tl-list li.k-formacion:before { background:#24382f; }
+    .tl-legend i.k-hito, .tl-list li.k-hito:before { background:#f4ecd9; }
+    .tl-list li { margin-bottom:12px; padding:16px 22px !important; background:#f7f0e0; border-left:4px solid #202820; border-radius:2px 8px 8px 2px; box-shadow:0 1px 0 rgba(32,40,32,.08); transition:transform .25s, box-shadow .25s; }
+    .tl-list li:hover { transform:translateX(4px); box-shadow:0 8px 20px rgba(32,40,32,.10); }
+    .tl-list li:before { left:-34px !important; top:22px !important; }
+    .tl-list li.k-acceso { border-left-color:#e6b928; }
+    .tl-list li.k-mediacion { border-left-color:#bc5437; }
+    .tl-list li.k-formacion { border-left-color:#24382f; }
+    .tl-list li.k-acceso .tl-date { color:#8a6c00; }
+    .tl-list li.k-mediacion .tl-date { color:#bc5437; }
+    .tl-list li.k-formacion .tl-date { color:#24382f; }
+    .tl-note { margin-top:18px; max-width:760px; font-size:13px; line-height:1.6; opacity:.75; }
+
+    .team-bio { margin-top:12px; font-size:14px; line-height:1.6; }
+    .allies { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:72px; padding-top:30px; border-top:1px solid rgba(32,40,32,.35); }
+    .allies h3 { margin-bottom:12px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.2em; }
+    .allies p, .allies li { font-size:14px; line-height:1.65; }
     .allies ul { list-style:none; margin:0; padding:0; }
-    .participa-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:50px 60px; margin-top:70px; padding-top:40px; border-top:1px solid rgba(0,0,0,.45); }
-    .participa-grid h3 { font:clamp(28px,3vw,40px)/1 'Libre Caslon Display',serif; }
-    .participa-grid p { margin-top:14px; font-size:15px; line-height:1.65; }
-    .points { list-style:none; margin:16px 0 0; padding:0; font-size:14px; line-height:1.5; }
-    .points li { display:grid; grid-template-columns:minmax(150px,auto) 1fr; gap:14px; padding:8px 0; border-bottom:1px solid rgba(0,0,0,.2); }
+    .participa-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:44px 60px; margin-top:60px; padding-top:36px; border-top:1px solid rgba(0,0,0,.45); }
+    .participa-grid h3 { font:clamp(26px,2.6vw,36px)/1 'Libre Caslon Display',serif; }
+    .participa-grid p { margin-top:12px; font-size:15px; line-height:1.6; }
+    .points { list-style:none; margin:14px 0 0; padding:0; font-size:14px; line-height:1.45; }
+    .points li { display:grid; grid-template-columns:minmax(150px,auto) 1fr; gap:14px; padding:7px 0; border-bottom:1px solid rgba(0,0,0,.2); }
     .points strong { font-weight:700; }
-    .soon { display:inline-block; margin-top:14px; padding:5px 12px; border:1px solid #202820; border-radius:999px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.14em; }
+    .soon { display:inline-block; margin-top:12px; padding:5px 12px; border:1px solid #202820; border-radius:999px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.14em; }
 
     @media (max-width: 767px) {
-      .tl-year { grid-template-columns:1fr; gap:14px; }
-      .tl-year li { grid-template-columns:1fr auto; row-gap:4px; }
-      .tl-date { grid-column:1/-1; }
-      .allies { grid-template-columns:1fr; gap:30px; margin-top:40px; }
+      #somos, #trayectoria { padding-top:64px; padding-bottom:64px; }
+      .somos-grid { grid-template-columns:1fr; gap:32px; }
+      .tl-list { grid-template-columns:1fr; }
+      .tl-list li { grid-template-columns:1fr; }
+      .tl-list li .tl-place { grid-column:1; }
+      .tl-date { padding-top:0; margin-bottom:4px; }
+      .tl-tabs button { padding:8px 14px; font-size:22px; }
+      .allies { grid-template-columns:1fr; gap:28px; margin-top:40px; }
       .participa-grid { grid-template-columns:1fr; }
       .points li { grid-template-columns:1fr; gap:2px; }
+      .detail-hero { padding:84px 20px 36px !important; }
+      .detail-body { padding:44px 20px !important; }
+      .poster-strip { padding:0 20px 56px; }
       .side-note { display:none; }
       .hero { min-height:760px; }
       .hero:before { top:27%; width:70%; left:15%; }
@@ -417,8 +470,8 @@
         <a href="#contacto" class="nav-contact">Participa</a>
       </nav>
       <button class="menu-button md:hidden" id="menuBtn" aria-label="Abrir menú">
-        <span />
-        <span />
+        <span></span>
+        <span></span>
       </button>
     </div>
     <nav class="mobile-nav hidden" id="mobileMenu">
@@ -505,24 +558,19 @@
       </div>
 
       <a class="scroll-cue" href="#somos" aria-label="Continuar a Quiénes somos">
-        <span>Descubrir</span><i />
+        <span>Descubrir</span><i></i>
       </a>
     </section>
 
     <!-- 01 / QUIÉNES SOMOS -->
-    <section id="somos" class="border-y border-black/20 px-5 py-24 md:px-10 md:py-36">
-      <div class="mx-auto grid max-w-[1280px] gap-16 md:grid-cols-12">
-        <div class="md:col-span-3">
-          <p class="section-label">01 / Quiénes somos</p>
-        </div>
-        <div class="md:col-span-8 md:col-start-5">
-          <h2 class="statement">Los libros no cambian el mundo solos. <em>Las personas que se encuentran en ellos, sí.</em></h2>
-          <div class="mt-14 grid gap-8 border-t border-black/30 pt-8 text-lg leading-relaxed md:grid-cols-2">
-            <p class="about-lead">Libros donde la gente espera, vive y se encuentra.</p>
-            <div class="about-text">
-              <p>Parada Literaria comenzó en 2023 con una idea simple: poner libros en las salas de espera de los siete CESFAM de Rancagua, para que cualquiera pudiera leer, intercambiar, llevarse un libro y dejar otro. Desde entonces, esos módulos de madera no han dejado de funcionar. Los llenamos con libros que dona la comunidad, y nuestro equipo y personas voluntarias los limpian, etiquetan y reparan antes de que vuelvan a circular.</p>
-              <p>A partir de esas bibliotecas surgieron cuentacuentos, talleres, coloquios y un foro sobre literatura infantil y juvenil. El 30 de julio de 2025 nos constituimos como Fundación Cultural Parada Literaria.</p>
-            </div>
+    <section id="somos" class="border-y border-black/20 px-5 md:px-10">
+      <div class="mx-auto max-w-[1280px]">
+        <p class="section-label">01 / Quiénes somos</p>
+        <h2 class="statement somos-statement">Los libros no cambian el mundo solos. <em>Las personas que se encuentran en ellos, sí.</em></h2>
+        <div class="somos-grid">
+          <div class="about-text">
+            <p>Parada Literaria comenzó en 2023 con una idea simple: poner libros en las salas de espera de los siete CESFAM de Rancagua, para que cualquiera pudiera leer, intercambiar, llevarse un libro y dejar otro. Los llenamos con libros que dona la comunidad, y nuestro equipo y personas voluntarias los limpian, etiquetan y reparan antes de que vuelvan a circular.</p>
+            <p>De esas bibliotecas surgieron cuentacuentos, talleres, coloquios y un foro de literatura infantil y juvenil. El 30 de julio de 2025 nos constituimos como fundación.</p>
           </div>
           <div class="mission">
             <p>Nuestra misión</p>
@@ -620,46 +668,41 @@
     </section>
 
     <!-- 03 / TRAYECTORIA (LO QUE HEMOS HECHO) -->
-    <section id="trayectoria" class="timeline-section px-5 py-24 md:px-10 md:py-36">
+    <section id="trayectoria" class="timeline-section px-5 md:px-10">
       <div class="mx-auto max-w-[1280px]">
-        <div class="mb-14 grid gap-6 md:grid-cols-2">
-          <p class="section-label">03 / Trayectoria</p>
-          <h2 class="font-display text-5xl md:text-7xl">Lo que hemos hecho</h2>
+        <div class="tl-head">
+          <div>
+            <p class="section-label">03 / Trayectoria</p>
+            <h2 class="font-display text-5xl md:text-7xl">Lo que hemos hecho</h2>
+          </div>
+          <div class="tl-tabs" role="tablist" aria-label="Elegir año"><button type="button" role="tab" aria-selected="true" data-year="2025">2025</button><button type="button" role="tab" aria-selected="false" data-year="2024">2024</button><button type="button" role="tab" aria-selected="false" data-year="2023">2023</button></div>
         </div>
-        <div class="tl-year">
-          <h3>2025</h3>
-          <ul>
-            <li><span class="tl-date">12 de abril</span><span>Stand de donación y maratón de cuentacuentos<span class="tl-place">Fundación Infancia con Sentido, Machalí</span></span><span class="tag tag-mediacion">Mediación</span></li>
-            <li><span class="tl-date">15 de julio</span><span>Conversatorio de poesía e infancias, con Lily Vergara<span class="tl-place">Biblioteca 34</span></span><span class="tag tag-formacion">Formación</span></li>
-            <li><span class="tl-date">30 de julio</span><span>Firma del acta de constitución de la Fundación Cultural Parada Literaria<span class="tl-place">Rancagua</span></span><span class="tag tag-hito">Hito</span></li>
-            <li><span class="tl-date">Segundo semestre</span><span>Foro LIJ: 8 charlas sobre literatura infantil y juvenil (Fondo Nacional del Libro y la Lectura 2025)<span class="tl-place">Biblioteca 34</span></span><span class="tag tag-formacion">Formación</span></li>
-            <li><span class="tl-date">21 de agosto</span><span>Clase de mediación lectora para madres y padres<span class="tl-place">Colegio René Schneider, con Biblioteca 251</span></span><span class="tag tag-formacion">Formación</span></li>
-            <li><span class="tl-date">23 de agosto</span><span>Día del Patrimonio de Niños y Niñas: «Diccionario ilustrado: palabras heredadas de nuestros pueblos originarios» y maratón de cuentacuentos<span class="tl-place">Biblioteca 34</span></span><span class="tag tag-mediacion">Mediación</span></li>
-            <li><span class="tl-date">Octubre a noviembre</span><span>Hilando historias con Gabriela Mistral: taller y tapiz colectivo (Servicio Nacional del Patrimonio Cultural)<span class="tl-place">Museo Regional de Rancagua</span></span><span class="tag tag-mediacion">Mediación</span></li>
-            <li><span class="tl-date">18 de diciembre</span><span>Cuentacuentos en la inauguración de la Guaguateca<span class="tl-place">Biblioteca 34</span></span><span class="tag tag-mediacion">Mediación</span></li>
-            <li><span class="tl-date">18 de diciembre</span><span>60 libros nuevos para niñas y niños en la Navidad del CESFAM 6<span class="tl-place">CESFAM 6</span></span><span class="tag tag-acceso">Acceso</span></li>
-          </ul>
-        </div>
-        <div class="tl-year">
-          <h3>2024</h3>
-          <ul>
-            <li><span class="tl-date">26 de abril</span><span>Feria del libro de la Universidad de O’Higgins<span class="tl-place">UOH, Rancagua</span></span><span class="tag tag-acceso">Acceso</span></li>
-            <li><span class="tl-date">25 de mayo</span><span>Día de los Patrimonios: cuentos y canciones de tradición oral<span class="tl-place">Biblioteca 34</span></span><span class="tag tag-mediacion">Mediación</span></li>
-            <li><span class="tl-date">Agosto a octubre</span><span>Ciclo de Coloquios de Fomento Lector, en 3 encuentros<span class="tl-place">Biblioteca 34</span></span><span class="tag tag-formacion">Formación</span></li>
-            <li><span class="tl-date">Octubre</span><span>Charla «Fomento y mediación lectora como herramienta para la inclusión», a cargo de Lily Vergara<span class="tl-place">Pedagogía en Educación Especial, UC</span></span><span class="tag tag-formacion">Formación</span></li>
-            <li><span class="tl-date">Noviembre</span><span>Conversatorio Innovación y Fomento Lector, con Isabel Contreras<span class="tl-place">Biblioteca de Chimbarongo</span></span><span class="tag tag-formacion">Formación</span></li>
-            <li><span class="tl-date">Noviembre</span><span>36 mandiles cuentacuentos y capacitación en narración oral (Servicio Nacional del Patrimonio Cultural)<span class="tl-place">Biblioteca de San Fernando</span></span><span class="tag tag-mediacion">Mediación</span></li>
-            <li><span class="tl-date">16 de noviembre</span><span>Navegando entre preguntas, con la ilustradora Paloma Valdivia<span class="tl-place">Museo Regional de Rancagua</span></span><span class="tag tag-mediacion">Mediación</span></li>
-            <li><span class="tl-date">4 de diciembre</span><span>Feria del libro de la Universidad de O’Higgins<span class="tl-place">UOH, Rancagua</span></span><span class="tag tag-acceso">Acceso</span></li>
-          </ul>
-        </div>
-        <div class="tl-year">
-          <h3>2023</h3>
-          <ul>
-            <li><span class="tl-date">Agosto</span><span>Parada Literaria, lectura al paso: bibliotecas comunitarias en los 7 CESFAM (Fondo del Libro 2023)<span class="tl-place">CESFAM de Rancagua</span></span><span class="tag tag-acceso">Acceso</span></li>
-            <li><span class="tl-date">Desde 2023</span><span>Campaña permanente de donación de libros<span class="tl-place">Bibliotecas 34 y 251, CESFAM</span></span><span class="tag tag-acceso">Acceso</span></li>
-          </ul>
-        </div>
+        <div class="tl-legend" aria-hidden="true"><span><i class="k-acceso"></i>Acceso</span><span><i class="k-mediacion"></i>Mediación</span><span><i class="k-formacion"></i>Formación</span><span><i class="k-hito"></i>Hito</span></div>
+          <ol class="tl-list" data-year="2025">
+            <li class="k-mediacion"><span class="tl-date">12 de abril</span><strong>Stand de donación y maratón de cuentacuentos</strong><span class="tl-place">Fundación Infancia con Sentido, Machalí</span></li>
+            <li class="k-formacion"><span class="tl-date">15 de julio</span><strong>Conversatorio de poesía e infancias, con Lily Vergara</strong><span class="tl-place">Biblioteca 34</span></li>
+            <li class="k-hito"><span class="tl-date">30 de julio</span><strong>Firma del acta de constitución de la Fundación Cultural Parada Literaria</strong><span class="tl-place">Rancagua</span></li>
+            <li class="k-formacion"><span class="tl-date">Agosto a diciembre</span><strong>Foro LIJ: 8 charlas sobre literatura infantil y juvenil (Fondo Nacional del Libro y la Lectura 2025)</strong><span class="tl-place">Biblioteca 34</span></li>
+            <li class="k-formacion"><span class="tl-date">21 de agosto</span><strong>Clase de mediación lectora para madres y padres</strong><span class="tl-place">Colegio René Schneider, con Biblioteca 251</span></li>
+            <li class="k-mediacion"><span class="tl-date">23 de agosto</span><strong>Día del Patrimonio de Niños y Niñas: «Diccionario ilustrado: palabras heredadas de nuestros pueblos originarios» y maratón de cuentacuentos</strong><span class="tl-place">Biblioteca 34</span></li>
+            <li class="k-mediacion"><span class="tl-date">Octubre a noviembre</span><strong>Hilando historias con Gabriela Mistral: taller y tapiz colectivo (Servicio Nacional del Patrimonio Cultural)</strong><span class="tl-place">Museo Regional de Rancagua</span></li>
+            <li class="k-mediacion"><span class="tl-date">18 de diciembre</span><strong>Cuentacuentos en la inauguración de la Guaguateca</strong><span class="tl-place">Biblioteca 34</span></li>
+            <li class="k-acceso"><span class="tl-date">18 de diciembre</span><strong>60 libros nuevos para niñas y niños en la Navidad del CESFAM 6</strong><span class="tl-place">CESFAM 6</span></li>
+          </ol>
+          <ol class="tl-list" data-year="2024" hidden>
+            <li class="k-acceso"><span class="tl-date">26 de abril</span><strong>Feria del libro de la Universidad de O’Higgins</strong><span class="tl-place">UOH, Rancagua</span></li>
+            <li class="k-mediacion"><span class="tl-date">25 de mayo</span><strong>Día de los Patrimonios: cuentos y canciones de tradición oral</strong><span class="tl-place">Biblioteca 34</span></li>
+            <li class="k-formacion"><span class="tl-date">Agosto a octubre</span><strong>Ciclo de Coloquios de Fomento Lector, en 3 encuentros</strong><span class="tl-place">Biblioteca 34</span></li>
+            <li class="k-formacion"><span class="tl-date">Octubre</span><strong>Charla «Fomento y mediación lectora como herramienta para la inclusión», a cargo de Lily Vergara</strong><span class="tl-place">Pedagogía en Educación Especial, UC</span></li>
+            <li class="k-formacion"><span class="tl-date">Noviembre</span><strong>Conversatorio Innovación y Fomento Lector, con Isabel Contreras</strong><span class="tl-place">Biblioteca de Chimbarongo</span></li>
+            <li class="k-mediacion"><span class="tl-date">Noviembre</span><strong>36 mandiles cuentacuentos y capacitación en narración oral (Servicio Nacional del Patrimonio Cultural)</strong><span class="tl-place">Biblioteca de San Fernando</span></li>
+            <li class="k-mediacion"><span class="tl-date">16 de noviembre</span><strong>Navegando entre preguntas, con la ilustradora Paloma Valdivia</strong><span class="tl-place">Museo Regional de Rancagua</span></li>
+            <li class="k-acceso"><span class="tl-date">4 de diciembre</span><strong>Feria del libro de la Universidad de O’Higgins</strong><span class="tl-place">UOH, Rancagua</span></li>
+          </ol>
+          <ol class="tl-list" data-year="2023" hidden>
+            <li class="k-acceso"><span class="tl-date">Agosto</span><strong>Parada Literaria, lectura al paso: bibliotecas comunitarias en los 7 CESFAM (Fondo del Libro 2023)</strong><span class="tl-place">CESFAM de Rancagua</span></li>
+            <li class="k-acceso"><span class="tl-date">Desde 2023</span><strong>Campaña permanente de donación de libros</strong><span class="tl-place">Bibliotecas 34 y 251, CESFAM</span></li>
+          </ol>
         <p class="tl-note">Los proyectos con fondos públicos se financiaron con el Fondo del Libro y la Lectura 2023 y el Fondo Nacional del Libro y la Lectura 2025, del Ministerio de las Culturas, las Artes y el Patrimonio, y con el Servicio Nacional del Patrimonio Cultural.</p>
       </div>
     </section>
@@ -809,8 +852,7 @@
         </div>
         <div class="detail-programs">
           <p class="section-label">Lo que hacemos</p>
-          <p class="detail-lead">En las salas de espera de los CESFAM N° 1, 2, 3, 4, 5, 6 y 8 de Rancagua hay un módulo de madera con libros para leer ahí mismo o llevarse a la casa. Funcionan desde 2023. El Fondo del Libro los financió hasta 2024, y desde entonces se mantienen gracias al trabajo voluntario del equipo, a las Bibliotecas Públicas N° 34 y N° 251 de Rancagua y a personas que ayudan a etiquetar, ordenar y repartir libros.</p>
-          <p class="detail-lead">Los libros llegan por una campaña de donación permanente. Las bibliotecas 34 y 251 reciben las donaciones, y la 251 nos presta un espacio para limpiarlas, seleccionarlas, etiquetarlas y repararlas.</p>
+          <p class="detail-lead">Desde 2023 hay un módulo de madera con libros en las salas de espera de los CESFAM N° 1, 2, 3, 4, 5, 6 y 8 de Rancagua. Se mantienen con trabajo voluntario y con el apoyo de las Bibliotecas Públicas N° 34 y N° 251.</p>
           <article><span>01</span><div><h3>Bibliotecas en 7 CESFAM</h3><p>Módulos de libre acceso desde 2023.</p></div></article>
           <article><span>02</span><div><h3>Libros de regalo</h3><p>Como los 60 libros nuevos que entregamos a niñas y niños en la Navidad del CESFAM 6, en 2025.</p></div></article>
           <article><span>03</span><div><h3>Puntos de donación</h3><p>Los 7 CESFAM y las Bibliotecas 34 y 251. Las direcciones están en <a href="#contacto" onclick="closeDetail()" style="text-decoration:underline">Participa</a>.</p></div></article>
@@ -885,15 +927,36 @@
         <div class="detail-programs">
           <p class="section-label">Lo que hacemos</p>
           <p class="detail-lead">Compartimos herramientas con quienes acompañan a otras personas a leer: docentes, bibliotecarias, educadoras, madres y padres.</p>
-          <article><span>01</span><div><h3>Foro LIJ</h3><p>Ocho charlas sobre literatura infantil y juvenil en la Biblioteca 34, durante el segundo semestre de 2025, con el apoyo del Fondo Nacional del Libro y la Lectura. Expusieron Constanza Ried, Carola Vesely, Isabel Ibaceta, Verónica Vives, Andrea Bravo, Claudia Andrade Ecchio, Hugo Hinojosa y Lily Vergara.</p></div></article>
+          <article><span>01</span><div><h3>Foro LIJ</h3><p>Charlas sobre literatura infantil y juvenil en la Biblioteca 34, de agosto a diciembre de 2025, con el apoyo del Fondo Nacional del Libro y la Lectura.</p></div></article>
           <article><span>02</span><div><h3>Ciclo de Coloquios de Fomento Lector</h3><p>En 2024, con la Biblioteca 34, para trabajadoras de bibliotecas escolares (Red CRA), educadoras de jardines infantiles de la Cormun y público general.</p></div></article>
           <article><span>03</span><div><h3>Charlas y clases</h3><p>En la Pontificia Universidad Católica, en la Biblioteca de Chimbarongo, en el Colegio René Schneider (para madres y padres) y en la capacitación regional de narración oral del Servicio Nacional del Patrimonio Cultural.</p></div></article>
+        </div>
+      </section>
+      <section class="poster-strip">
+        <p class="section-label">Foro LIJ 2025</p>
+        <p>Charlas de agosto a diciembre en la Biblioteca Eduardo de Geyter (Biblioteca 34), con especialistas en literatura infantil y juvenil.</p>
+        <div class="poster-row">
+          <figure><img src="img/foro-ried.webp" width="600" height="600" loading="lazy" decoding="async" alt="Afiche del Foro LIJ: Constanza Ried, 4 de agosto de 2025"><figcaption>Constanza Ried · 4 de agosto</figcaption></figure>
+          <figure><img src="img/foro-vesely.webp" width="600" height="600" loading="lazy" decoding="async" alt="Afiche del Foro LIJ: Carola Vesely, 8 de septiembre de 2025"><figcaption>Carola Vesely · 8 de septiembre</figcaption></figure>
+          <figure><img src="img/foro-ibaceta.webp" width="600" height="600" loading="lazy" decoding="async" alt="Afiche del Foro LIJ: Isabel Ibaceta, 25 de septiembre de 2025"><figcaption>Isabel Ibaceta · 25 de septiembre</figcaption></figure>
+          <figure><img src="img/foro-vives.webp" width="600" height="600" loading="lazy" decoding="async" alt="Afiche del Foro LIJ: Verónica Vives, 13 de octubre de 2025"><figcaption>Verónica Vives · 13 de octubre</figcaption></figure>
+          <figure><img src="img/foro-andrade.webp" width="600" height="600" loading="lazy" decoding="async" alt="Afiche del Foro LIJ: Claudia Andrade, 13 de noviembre de 2025"><figcaption>Claudia Andrade · 13 de noviembre</figcaption></figure>
+          <figure><img src="img/foro-hinojosa.webp" width="600" height="600" loading="lazy" decoding="async" alt="Afiche del Foro LIJ: Hugo Hinojosa, 24 de noviembre de 2025"><figcaption>Hugo Hinojosa · 24 de noviembre</figcaption></figure>
+          <figure><img src="img/foro-vergara.webp" width="600" height="600" loading="lazy" decoding="async" alt="Afiche del Foro LIJ: Lily Vergara, 9 de diciembre de 2025"><figcaption>Lily Vergara · 9 de diciembre</figcaption></figure>
         </div>
       </section>
     </div>
   </div>
 
   <script>
+    // Trayectoria: mostrar un año a la vez
+    document.querySelectorAll('.tl-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tl-tabs button').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        document.querySelectorAll('.tl-list').forEach(l => { l.hidden = l.dataset.year !== btn.dataset.year; });
+      });
+    });
+
     // Menú móvil
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
